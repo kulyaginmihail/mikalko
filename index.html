@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Майкл Микалко · Пять стратегий мышления гениев</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --ease: cubic-bezier(0.16,1,0.3,1);
+  --c1: #5BC8F5;
+  --c2: #D08FF0;
+  --c3: #E0A800;
+  --c4: #FF7A50;
+  --c5: #22D3EE;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #060B12;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════
+   HEADER
+══════════════════════════════ */
+#header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+
+#header.scrolled {
+  background: rgba(6,11,18,0.88);
+  backdrop-filter: blur(20px);
+  border-color: rgba(255,255,255,0.07);
+}
+
+.header-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-logo span { color: #E97132; font-style: italic; }
+
+nav {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  align-items: center;
+}
+
+.nav-link {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+  transition: all 0.22s ease;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.nav-link:hover {
+  color: white;
+  background: rgba(255,255,255,0.07);
+}
+
+.nav-link.active {
+  color: white;
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.12);
+}
+
+/* progress bar */
+#progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #E97132, #5BC8F5);
+  z-index: 1001;
+  transition: width 0.1s linear;
+}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+#canvas-hero {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 9vw, 120px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -4px;
+  position: relative;
+  margin-bottom: 36px;
+}
+
+.hero-title em { font-style: italic; color: #E97132; }
+
+.hero-sub {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.45);
+  max-width: 500px;
+  line-height: 1.65;
+  margin-bottom: 64px;
+  position: relative;
+}
+
+.hero-strategies {
+  display: flex;
+  gap: 0;
+  position: relative;
+}
+
+.hero-strat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 36px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+}
+
+.hero-strat-item:first-child { border-radius: 20px 0 0 20px; }
+.hero-strat-item:last-child  { border-radius: 0 20px 20px 0; }
+.hero-strat-item + .hero-strat-item { border-left: none; }
+
+.hero-strat-item:hover {
+  background: rgba(255,255,255,0.05);
+  z-index: 1;
+}
+
+.hsi-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.2);
+}
+
+.hsi-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.6);
+  white-space: nowrap;
+}
+
+.hsi-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  margin-top: 4px;
+}
+
+.scroll-down {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.2);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.25), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%,100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 0.8; transform: scaleY(1.1); }
+}
+
+/* ══════════════════════════════
+   STRATEGY SECTIONS
+══════════════════════════════ */
+.strategy-section {
+  padding: 140px 0 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+.strategy-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.strategy-section.visible::before { opacity: 1; }
+
+#s1::before { background: radial-gradient(ellipse 60% 60% at 15% 50%, rgba(91,200,245,0.06) 0%, transparent 70%); }
+#s2::before { background: radial-gradient(ellipse 60% 60% at 85% 40%, rgba(208,143,240,0.07) 0%, transparent 70%); }
+#s3::before { background: radial-gradient(ellipse 60% 60% at 15% 50%, rgba(30,122,94,0.08) 0%, transparent 70%); }
+#s4::before { background: radial-gradient(ellipse 60% 60% at 85% 50%, rgba(255,122,80,0.07) 0%, transparent 70%); }
+#s5::before { background: radial-gradient(ellipse 60% 60% at 20% 50%, rgba(34,211,238,0.06) 0%, transparent 70%); }
+
+.section-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.section-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+/* ── SECTION HEADER ── */
+.section-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 64px;
+  position: relative;
+}
+
+.section-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+}
+
+.tag-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.25);
+}
+
+.tag-en {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -2px;
+}
+
+.section-big-num {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(120px, 16vw, 220px);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -12px;
+  opacity: 0.07;
+  user-select: none;
+  margin-right: -20px;
+}
+
+/* ── LEAD BAND ── */
+.lead-band {
+  border-left: 3px solid;
+  padding-left: 28px;
+  margin-bottom: 56px;
+}
+
+.lead-band p {
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.75);
+  max-width: 720px;
+}
+
+.lead-band p strong { font-weight: 600; color: white; }
+
+/* ── CARDS GRID ── */
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.card {
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.14);
+  transform: translateY(-3px);
+}
+
+.card-head {
+  padding: 22px 22px 18px;
+}
+
+.card-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.card-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.22);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.card-preview {
+  font-size: 13px;
+  color: rgba(255,255,255,0.48);
+  line-height: 1.55;
+}
+
+.card-expand-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 22px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.3);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  transition: color 0.2s ease;
+  text-transform: uppercase;
+}
+
+.card:hover .card-expand-btn { color: rgba(255,255,255,0.6); }
+
+.expand-arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+  font-size: 10px;
+}
+
+.card.open .expand-arrow { transform: rotate(180deg); }
+
+.card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--ease);
+}
+
+.card.open .card-body { max-height: 500px; }
+
+.card-body-inner {
+  padding: 20px 22px 22px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.6);
+}
+
+.card-body-inner ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.card-body-inner li::before {
+  content: '→';
+  margin-right: 8px;
+  opacity: 0.4;
+}
+
+/* ── EQUATION STRIP ── */
+.equation-strip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.02);
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.eq-item {
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.eq-accent { border: none !important; }
+
+.eq-op {
+  font-size: 22px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.2);
+}
+
+/* ── QUOTE ── */
+.quote-strip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 36px 40px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.025);
+  margin-top: 48px;
+}
+
+.quote-mark-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 0.7;
+  opacity: 0.5;
+}
+
+.quote-content p {
+  font-size: 17px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 12px;
+}
+
+.quote-attr {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+}
+
+/* ── PILLS ── */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ── DIVIDER ── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+}
+
+/* ── STATS ROW ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.stat-item {
+  padding: 32px 28px;
+  background: rgba(255,255,255,0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.4;
+}
+
+/* ── CONNECTIONS VISUAL ── */
+.connections-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.conn-item {
+  padding: 28px 24px;
+  background: rgba(255,255,255,0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.conn-parts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.conn-part {
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.07);
+  font-weight: 600;
+  font-size: 12px;
+  color: rgba(255,255,255,0.8);
+}
+
+.conn-plus { color: rgba(255,255,255,0.25); font-size: 16px; }
+.conn-result { font-size: 13px; font-weight: 500; margin-top: 4px; }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  padding: 80px 0 60px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.footer-title em { font-style: italic; color: #E97132; }
+
+.footer-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.footer-link {
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.footer-link:hover { color: rgba(255,255,255,0.7); }
+
+/* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-up:nth-child(1) { transition-delay: 0s; }
+.fade-up:nth-child(2) { transition-delay: 0.1s; }
+.fade-up:nth-child(3) { transition-delay: 0.18s; }
+.fade-up:nth-child(4) { transition-delay: 0.26s; }
+.fade-up:nth-child(5) { transition-delay: 0.34s; }
+.fade-up:nth-child(6) { transition-delay: 0.42s; }
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 900px) {
+  .section-container { padding: 0 32px; }
+  .cards-row { grid-template-columns: 1fr 1fr; }
+  .stats-row { grid-template-columns: 1fr; }
+  .connections-grid { grid-template-columns: 1fr; }
+  nav { display: none; }
+  .hero-strategies { flex-wrap: wrap; justify-content: center; }
+  .hero-strat-item:first-child,.hero-strat-item:last-child { border-radius: 14px; }
+  .hero-strat-item + .hero-strat-item { border-left: 1px solid rgba(255,255,255,0.06); }
+  .quote-strip { grid-template-columns: 1fr; gap: 16px; padding: 28px; }
+  .section-header { grid-template-columns: 1fr; }
+  .section-big-num { display: none; }
+  .footer-inner { padding: 0 32px; flex-direction: column; align-items: flex-start; }
+  .footer-links { align-items: flex-start; }
+  #header { padding: 0 24px; }
+}
+
+@media (max-width: 560px) {
+  .cards-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- progress -->
+<div id="progress" style="width:0"></div>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header id="header">
+  <div class="header-logo">Микалко · <span>Гении</span></div>
+  <nav>
+    <div class="nav-link" data-target="s1">01 · Видеть</div>
+    <div class="nav-link" data-target="s2">02 · Зримость</div>
+    <div class="nav-link" data-target="s3">03 · Комбинации</div>
+    <div class="nav-link" data-target="s4">04 · Производить</div>
+    <div class="nav-link" data-target="s5">05 · Связывать</div>
+  </nav>
+</header>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+  <canvas id="canvas-hero"></canvas>
+
+  <p class="hero-eyebrow fade-up">Майкл Микалко · Творческий мозг</p>
+
+  <h1 class="hero-title fade-up">
+    Пять стратегий<br>мышления <em>гениев</em>
+  </h1>
+
+  <p class="hero-sub fade-up">
+    Как великие умы подходят к задачам, рождают идеи и находят связи там, где другие видят тупик
+  </p>
+
+  <div class="hero-strategies fade-up">
+    <div class="hero-strat-item" onclick="scrollTo('s1')">
+      <div class="hsi-num">01</div>
+      <div class="hsi-name">Знать, как видеть</div>
+      <div class="hsi-dot" style="background:var(--c1)"></div>
+    </div>
+    <div class="hero-strat-item" onclick="scrollTo('s2')">
+      <div class="hsi-num">02</div>
+      <div class="hsi-name">Делать мысль зримой</div>
+      <div class="hsi-dot" style="background:var(--c2)"></div>
+    </div>
+    <div class="hero-strat-item" onclick="scrollTo('s3')">
+      <div class="hsi-num">03</div>
+      <div class="hsi-name">Новые комбинации</div>
+      <div class="hsi-dot" style="background:var(--c3)"></div>
+    </div>
+    <div class="hero-strat-item" onclick="scrollTo('s4')">
+      <div class="hsi-num">04</div>
+      <div class="hsi-name">Производить</div>
+      <div class="hsi-dot" style="background:var(--c4)"></div>
+    </div>
+    <div class="hero-strat-item" onclick="scrollTo('s5')">
+      <div class="hsi-num">05</div>
+      <div class="hsi-name">Связывать несвязуемое</div>
+      <div class="hsi-dot" style="background:var(--c5)"></div>
+    </div>
+  </div>
+
+  <div class="scroll-down fade-up">
+    <div class="scroll-line"></div>
+    <span>Скролл</span>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════
+     S1 · ЗНАТЬ КАК ВИДЕТЬ
+═══════════════════════════════════════ -->
+<section class="strategy-section" id="s1">
+  <canvas class="section-canvas" id="canvas-s1"></canvas>
+  <div class="section-container">
+
+    <div class="section-header">
+      <div class="section-meta">
+        <div class="section-tag fade-up">
+          <span class="tag-num">СТРАТЕГИЯ 01 / 05</span>
+          <span class="tag-en" style="color:var(--c1);border-color:rgba(91,200,245,0.25);background:rgba(91,200,245,0.08)">Knowing How to See</span>
+        </div>
+        <h2 class="section-title fade-up" style="color:white">Знать,<br>как видеть</h2>
+      </div>
+      <div class="section-big-num fade-up" style="color:var(--c1)">01</div>
+    </div>
+
+    <div class="lead-band fade-up" style="border-color:var(--c1)">
+      <p>Гении не останавливаются на первом взгляде. Они спрашивают не «как меня учили это решать?», а <strong>«сколькими разными способами я могу на это посмотреть?»</strong> — и переформулируют задачу снова и снова, пока не откроется новый путь.</p>
+    </div>
+
+    <div class="cards-row">
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(91,200,245,0.1);border-color:rgba(91,200,245,0.2)">👁</div>
+          <div class="card-label">Проблема</div>
+          <div class="card-title">Функциональная закреплённость</div>
+          <div class="card-preview">Мы видим вещи только в их привычной роли и не замечаем других возможностей.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Один раз увидев предмет определённым образом, мозг продолжает видеть его так же. Это явление называют функциональной закреплённостью — оно экономит силы, но убивает оригинальность.
+            <ul>
+              <li>Первое решение блокирует поиск лучших</li>
+              <li>Шаблон восприятия работает как фильтр</li>
+              <li>Гений сознательно задаёт вопрос: «А что ещё это может быть?»</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(91,200,245,0.1);border-color:rgba(91,200,245,0.2)">🔄</div>
+          <div class="card-label">Инструмент</div>
+          <div class="card-title">Реструктурирование задачи</div>
+          <div class="card-preview">Сознательное изменение формулировки открывает принципиально разные пути к решению.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Запишите проблему словами и измените ключевые слова на синонимы или противоположности. Смените перспективу от «как сделать» к «как не сделать».
+            <ul>
+              <li>Сформулируйте задачу глазами клиента, конкурента, ребёнка</li>
+              <li>Задайте минимум 5 разных формулировок одной проблемы</li>
+              <li>Эйнштейн мог месяцами переформулировать вопрос до расчётов</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(91,200,245,0.1);border-color:rgba(91,200,245,0.2)">🔭</div>
+          <div class="card-label">Приём</div>
+          <div class="card-title">Пять перспектив</div>
+          <div class="card-preview">Инженер, художник, ребёнок, конкурент, природа — каждый взгляд добавляет невидимый фрагмент.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Чтобы по-настоящему «увидеть», нужно собрать как можно больше разных взглядов на одну ситуацию. Взгляд специалиста и новичка, изнутри и снаружи, в деталях и в целом — ни один не является «правильным», все вместе дают полную картину.
+            <ul>
+              <li>Как бы это увидел инженер? Художник?</li>
+              <li>Как это выглядит с точки зрения ребёнка?</li>
+              <li>Что увидела бы природа, решая эту задачу?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(91,200,245,0.1);border-color:rgba(91,200,245,0.2)">📦</div>
+          <div class="card-label">Кейс</div>
+          <div class="card-title">Амортизирующая упаковка</div>
+          <div class="card-preview">Новый взгляд на задачу привёл к идее воздушной упаковки — без новых технологий.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Когда инженеры искали способ защитить хрупкие товары, привычный взгляд предлагал «сделать упаковку прочнее». Изменив вопрос на «как сделать так, чтобы удар не доходил до содержимого», они пришли к идее амортизирующих воздушных упаковок.
+            <ul>
+              <li>Решение родилось не из новой технологии</li>
+              <li>А из нового взгляда на ту же задачу</li>
+              <li>Один изменённый вопрос = принципиально другой ответ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="quote-strip fade-up">
+      <div class="quote-mark-big" style="color:var(--c1)">"</div>
+      <div class="quote-content">
+        <p>Если бы у меня был час на спасение мира, я потратил бы 55 минут на определение проблемы и 5 минут на её решение.</p>
+        <div class="quote-attr">— идея, приписываемая Альберту Эйнштейну</div>
+      </div>
+    </div>
+
+    <div class="pills fade-up">
+      <span class="pill" style="color:var(--c1);border-color:rgba(91,200,245,0.22);background:rgba(91,200,245,0.07)">Переформулирование</span>
+      <span class="pill" style="color:var(--c1);border-color:rgba(91,200,245,0.22);background:rgba(91,200,245,0.07)">Визуализация проблемы</span>
+      <span class="pill" style="color:var(--c1);border-color:rgba(91,200,245,0.22);background:rgba(91,200,245,0.07)">Сомнение в очевидном</span>
+      <span class="pill" style="color:var(--c1);border-color:rgba(91,200,245,0.22);background:rgba(91,200,245,0.07)">Чек-лист перспектив</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════
+     S2 · ДЕЛАТЬ МЫСЛЬ ЗРИМОЙ
+═══════════════════════════════════════ -->
+<section class="strategy-section" id="s2">
+  <canvas class="section-canvas" id="canvas-s2"></canvas>
+  <div class="section-container">
+
+    <div class="section-header">
+      <div class="section-meta">
+        <div class="section-tag fade-up">
+          <span class="tag-num">СТРАТЕГИЯ 02 / 05</span>
+          <span class="tag-en" style="color:var(--c2);border-color:rgba(208,143,240,0.25);background:rgba(208,143,240,0.08)">Make Your Thought Visible</span>
+        </div>
+        <h2 class="section-title fade-up">Делать<br>мысль зримой</h2>
+      </div>
+      <div class="section-big-num fade-up" style="color:var(--c2)">02</div>
+    </div>
+
+    <div class="lead-band fade-up" style="border-color:var(--c2)">
+      <p>Язык линеен — слова идут одно за другим, и сложные связи в нём теряются. <strong>Зрительный образ показывает структуру целиком и сразу.</strong> Рисование — не оформление готовой мысли, а способ её рождения.</p>
+    </div>
+
+    <div class="equation-strip fade-up">
+      <div class="eq-item">Анатомия</div>
+      <div class="eq-op">×</div>
+      <div class="eq-item">Механика</div>
+      <div class="eq-op">×</div>
+      <div class="eq-item">Живопись</div>
+      <div class="eq-op">=</div>
+      <div class="eq-item eq-accent" style="color:var(--c2);background:rgba(208,143,240,0.12);border:1px solid rgba(208,143,240,0.2)">Леонардо да Винчи</div>
+    </div>
+
+    <div class="cards-row">
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(208,143,240,0.1);border-color:rgba(208,143,240,0.2)">📊</div>
+          <div class="card-label">Инструмент</div>
+          <div class="card-title">Диаграммы и схемы</div>
+          <div class="card-preview">Блок-схемы, графы связей, матрицы — визуальная форма, которая сама подсказывает решения.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Диаграмма превращает абстрактную идею в наглядную структуру. Сам процесс рисования диаграммы часто подсказывает решение, которое не находилось при словесном описании.
+            <ul>
+              <li>Блок-схема показывает последовательность шагов</li>
+              <li>Граф связей — отношения между элементами</li>
+              <li>Матрица помогает сравнивать варианты</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(208,143,240,0.1);border-color:rgba(208,143,240,0.2)">🧠</div>
+          <div class="card-label">Метод</div>
+          <div class="card-title">Ментальные карты</div>
+          <div class="card-preview">Расходящаяся структура от центральной идеи позволяет охватить всю проблему разом.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            В центре — главная тема. От неё расходятся ветви ключевых понятий. Связи и цвета делают структуру наглядной. Такая карта помогает увидеть всю проблему целиком и одновременно.
+            <ul>
+              <li>Ветви показывают ассоциации и подтемы</li>
+              <li>Цвет разделяет смысловые уровни</li>
+              <li>Карта легко перестраивается — идеи можно перемещать</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(208,143,240,0.1);border-color:rgba(208,143,240,0.2)">✏️</div>
+          <div class="card-label">Принцип</div>
+          <div class="card-title">Идеограммы и символы</div>
+          <div class="card-preview">Простой символ сжимает сложную мысль до одного образа. Создавая его, выделяешь суть.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Гении нередко придумывают собственные значки и символы для своих идей. Создавая идеограмму, мы вынуждены выделить самую суть идеи — и тем самым лучше её понять.
+            <ul>
+              <li>Символ удерживает в памяти больше, чем слово</li>
+              <li>Создание символа = понимание сути</li>
+              <li>Записные книжки да Винчи — тысячи таких зарисовок</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(208,143,240,0.1);border-color:rgba(208,143,240,0.2)">🔬</div>
+          <div class="card-label">Кейс · 1865</div>
+          <div class="card-title">Кекуле и структура бензола</div>
+          <div class="card-preview">Образ змеи, кусающей себя за хвост, дал ответ, который не давался при словесном рассуждении.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Химик Фридрих Кекуле долго не мог понять структуру молекулы бензола. Образ змеи, кусающей себя за хвост (увиденный в полудрёме), подсказал ему кольцевую структуру соединения.
+            <ul>
+              <li>Зрительный образ дал ответ, недоступный через формулы</li>
+              <li>Образное мышление дополняет аналитическое</li>
+              <li>Фарадей, Эйнштейн, Кекуле — все думали прежде всего образами</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="quote-strip fade-up">
+      <div class="quote-mark-big" style="color:var(--c2)">"</div>
+      <div class="quote-content">
+        <p>Слова и язык, по-видимому, не играют никакой роли в механизме моего мышления. Я думаю образами.</p>
+        <div class="quote-attr">— идея, приписываемая Альберту Эйнштейну</div>
+      </div>
+    </div>
+
+    <div class="pills fade-up">
+      <span class="pill" style="color:var(--c2);border-color:rgba(208,143,240,0.22);background:rgba(208,143,240,0.07)">Mind Map</span>
+      <span class="pill" style="color:var(--c2);border-color:rgba(208,143,240,0.22);background:rgba(208,143,240,0.07)">Скетчинг идей</span>
+      <span class="pill" style="color:var(--c2);border-color:rgba(208,143,240,0.22);background:rgba(208,143,240,0.07)">Граф связей</span>
+      <span class="pill" style="color:var(--c2);border-color:rgba(208,143,240,0.22);background:rgba(208,143,240,0.07)">Матрица сравнений</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════
+     S3 · НОВЫЕ КОМБИНАЦИИ
+═══════════════════════════════════════ -->
+<section class="strategy-section" id="s3">
+  <canvas class="section-canvas" id="canvas-s3"></canvas>
+  <div class="section-container">
+
+    <div class="section-header">
+      <div class="section-meta">
+        <div class="section-tag fade-up">
+          <span class="tag-num">СТРАТЕГИЯ 03 / 05</span>
+          <span class="tag-en" style="color:var(--c3);border-color:rgba(224,168,0,0.25);background:rgba(224,168,0,0.08)">Making Novel Combinations</span>
+        </div>
+        <h2 class="section-title fade-up">Новые<br>комбинации</h2>
+      </div>
+      <div class="section-big-num fade-up" style="color:var(--c3)">03</div>
+    </div>
+
+    <div class="lead-band fade-up" style="border-color:var(--c3)">
+      <p>Гении не изобретают из ничего. <strong>Новизна возникает не из самих компонентов, а из связей между ними.</strong> Чем дальше друг от друга соединяемые области — тем оригинальнее результат.</p>
+    </div>
+
+    <div class="connections-grid fade-up">
+      <div class="conn-item">
+        <div class="conn-parts">
+          <div class="conn-part">Математика</div>
+          <div class="conn-plus">+</div>
+          <div class="conn-part">Биология</div>
+        </div>
+        <div class="conn-result" style="color:var(--c3)">→ Генетика (Мендель, 1865)</div>
+      </div>
+      <div class="conn-item">
+        <div class="conn-parts">
+          <div class="conn-part">Биология</div>
+          <div class="conn-plus">+</div>
+          <div class="conn-part">Инженерия</div>
+        </div>
+        <div class="conn-result" style="color:var(--c3)">→ Бионика</div>
+      </div>
+      <div class="conn-item">
+        <div class="conn-parts">
+          <div class="conn-part">Репейник</div>
+          <div class="conn-plus">+</div>
+          <div class="conn-part">Застёжка</div>
+        </div>
+        <div class="conn-result" style="color:var(--c3)">→ Velcro (1955)</div>
+      </div>
+      <div class="conn-item">
+        <div class="conn-parts">
+          <div class="conn-part">Магазин</div>
+          <div class="conn-plus">+</div>
+          <div class="conn-part">Интернет</div>
+        </div>
+        <div class="conn-result" style="color:var(--c3)">→ E-commerce</div>
+      </div>
+      <div class="conn-item">
+        <div class="conn-parts">
+          <div class="conn-part">Искусство</div>
+          <div class="conn-plus">+</div>
+          <div class="conn-part">Математика</div>
+        </div>
+        <div class="conn-result" style="color:var(--c3)">→ Компьютерная графика</div>
+      </div>
+      <div class="conn-item">
+        <div class="conn-parts">
+          <div class="conn-part">Птицы</div>
+          <div class="conn-plus">+</div>
+          <div class="conn-part">Механизмы</div>
+        </div>
+        <div class="conn-result" style="color:var(--c3)">→ Летательный аппарат (да Винчи)</div>
+      </div>
+    </div>
+
+    <div class="cards-row">
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(224,168,0,0.1);border-color:rgba(224,168,0,0.2)">🔬</div>
+          <div class="card-label">Кейс · 1865</div>
+          <div class="card-title">Грегор Мендель</div>
+          <div class="card-preview">Монах применил статистику к биологии и создал генетику. Гениальность — в новой комбинации методов.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Мендель объединил две далёкие на тот момент области — математику и биологию. Применив статистический подсчёт к скрещиванию гороха, он открыл законы наследственности и фактически создал генетику.
+            <ul>
+              <li>До него биологи лишь наблюдали — он начал считать</li>
+              <li>Методы математики + объект биологии = новая наука</li>
+              <li>Гениальность не в новом факте, а в новом методе</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(224,168,0,0.1);border-color:rgba(224,168,0,0.2)">📐</div>
+          <div class="card-label">Метод · Цвикки</div>
+          <div class="card-title">Морфологический анализ</div>
+          <div class="card-preview">Таблица параметров × варианты. 4 параметра по 4 значения = 256 комбинаций.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Формальный метод комбинирования Фрица Цвикки: выделите ключевые параметры задачи, перечислите возможные варианты по каждому и систематически комбинируйте варианты между собой.
+            <ul>
+              <li>Параметр «форма» × «материал» × «движение» × «энергия»</li>
+              <li>Каждая комбинация — потенциальная новая идея</li>
+              <li>Большинство сочетаний раньше никто не рассматривал</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(224,168,0,0.1);border-color:rgba(224,168,0,0.2)">💡</div>
+          <div class="card-label">Приём</div>
+          <div class="card-title">Концептуальное смешивание</div>
+          <div class="card-preview">«Что общего у X и Y?» — из этого вопроса рождаются метафоры, продукты и теории.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Приём состоит в том, чтобы взять два разных понятия и сознательно их совместить. Возьмите два несвязанных объекта и спросите: что между ними общего? Что получится, если наложить одно на другое?
+            <ul>
+              <li>Намеренно берите понятия из разных областей</li>
+              <li>Фиксируйте даже абсурдные сочетания — они часто продуктивны</li>
+              <li>Магазин + интернет = e-commerce; часы + телефон = смартфон</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(224,168,0,0.1);border-color:rgba(224,168,0,0.2)">🎲</div>
+          <div class="card-label">Техника</div>
+          <div class="card-title">Случайный стимул</div>
+          <div class="card-preview">Намеренно вносите случайность: произвольное слово или образ связывают с задачей и ломают шаблон.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Откройте книгу на случайной странице, возьмите первое слово и соедините его со своей задачей. Случайный стимул разрывает привычные цепочки мыслей и форсирует поиск нестандартных связей.
+            <ul>
+              <li>«Случай благоволит подготовленному уму» — Луи Пастер</li>
+              <li>Используйте любой произвольный объект рядом с вами</li>
+              <li>Запишите 5–10 свойств объекта и свяжите каждое с задачей</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="quote-strip fade-up">
+      <div class="quote-mark-big" style="color:var(--c3)">"</div>
+      <div class="quote-content">
+        <p>Чтобы придумать новое, не нужно знать неизвестное — нужно по-новому связать известное.</p>
+        <div class="quote-attr">— Майкл Микалко</div>
+      </div>
+    </div>
+
+    <div class="pills fade-up">
+      <span class="pill" style="color:var(--c3);border-color:rgba(224,168,0,0.22);background:rgba(224,168,0,0.07)">Бионика</span>
+      <span class="pill" style="color:var(--c3);border-color:rgba(224,168,0,0.22);background:rgba(224,168,0,0.07)">Морф. анализ</span>
+      <span class="pill" style="color:var(--c3);border-color:rgba(224,168,0,0.22);background:rgba(224,168,0,0.07)">Случайный стимул</span>
+      <span class="pill" style="color:var(--c3);border-color:rgba(224,168,0,0.22);background:rgba(224,168,0,0.07)">Стык дисциплин</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════
+     S4 · ПРОИЗВОДИТЬ
+═══════════════════════════════════════ -->
+<section class="strategy-section" id="s4">
+  <canvas class="section-canvas" id="canvas-s4"></canvas>
+  <div class="section-container">
+
+    <div class="section-header">
+      <div class="section-meta">
+        <div class="section-tag fade-up">
+          <span class="tag-num">СТРАТЕГИЯ 04 / 05</span>
+          <span class="tag-en" style="color:var(--c4);border-color:rgba(255,122,80,0.25);background:rgba(255,122,80,0.08)">Produce, Produce, Produce</span>
+        </div>
+        <h2 class="section-title fade-up">Произво&shy;дить</h2>
+      </div>
+      <div class="section-big-num fade-up" style="color:var(--c4)">04</div>
+    </div>
+
+    <div class="lead-band fade-up" style="border-color:var(--c4)">
+      <p>Гении не ждут единственной идеальной идеи. <strong>Качество рождается из количества.</strong> Первые идеи самые банальные — оригинальные приходят позже, когда очевидные варианты исчерпаны.</p>
+    </div>
+
+    <div class="stats-row fade-up">
+      <div class="stat-item">
+        <div class="stat-num" style="color:var(--c4)">1 093</div>
+        <div class="stat-label">патента Томаса Эдисона — рекорд продуктивности за всю историю</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" style="color:var(--c4)">~1 000</div>
+        <div class="stat-label">кантат Баха — колоссальный объём при высочайшем качестве</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" style="color:var(--c4)">20–40</div>
+        <div class="stat-label">идей — минимальная квота за одну сессию генерации</div>
+      </div>
+    </div>
+
+    <div class="cards-row">
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(255,122,80,0.1);border-color:rgba(255,122,80,0.2)">⚡</div>
+          <div class="card-label">Принцип</div>
+          <div class="card-title">Беглость идей</div>
+          <div class="card-preview">Способность быстро порождать много идей за короткое время — навык, который тренируется.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Ставьте цель по количеству: минимум 40 идей. Не оценивайте идеи в момент генерации. Записывайте всё, даже очевидно слабое. Оригинальные решения приходят в конце, когда очевидные исчерпаны.
+            <ul>
+              <li>Первые 10 идей — всегда банальные</li>
+              <li>Прорыв обычно в позиции 25–40</li>
+              <li>Назначьте квоту заранее — обязательство важно</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(255,122,80,0.1);border-color:rgba(255,122,80,0.2)">🔀</div>
+          <div class="card-label">Правило</div>
+          <div class="card-title">Разделять создание и оценку</div>
+          <div class="card-preview">Критика в момент генерации убивает поток. Сначала — только производить. Потом — отдельная сессия отбора.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Смешивание режимов «генерация» и «оценка» резко снижает продуктивность. Это принципиально разные состояния мозга, и переключение между ними дорого обходится.
+            <ul>
+              <li>Первая сессия: только записывать, не оценивать</li>
+              <li>Вторая сессия (через время): критический отбор</li>
+              <li>Разрыв между сессиями улучшает качество оценки</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(255,122,80,0.1);border-color:rgba(255,122,80,0.2)">💪</div>
+          <div class="card-label">Установка</div>
+          <div class="card-title">Неудача как информация</div>
+          <div class="card-preview">Каждая неработающая идея сужает поле поиска и приближает к решению.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Гении воспринимают неудачу как естественную часть процесса. Эдисон перепробовал тысячи материалов для нити лампы — и называл это не неудачами, а нахождением способов, которые не работают.
+            <ul>
+              <li>Неудача = данные о том, что нужно пробовать иначе</li>
+              <li>Каждая попытка сужает пространство поиска</li>
+              <li>Страх неудачи — главный враг продуктивности</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(255,122,80,0.1);border-color:rgba(255,122,80,0.2)">🔄</div>
+          <div class="card-label">Кейс</div>
+          <div class="card-title">Сто идей вместо одной</div>
+          <div class="card-preview">Команда сгенерировала 100 вариантов нового продукта — прорыв нашёлся среди поздних, необычных идей.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            При разработке нового продукта команда вместо поиска «одной правильной идеи» сгенерировала сто вариантов. Большинство оказались слабыми, но именно среди поздних, необычных идей нашлось прорывное решение.
+            <ul>
+              <li>Без большого объёма этот вариант просто не появился бы</li>
+              <li>Прорывные идеи живут в «хвосте» генерации</li>
+              <li>Количество — необходимое условие качества</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="quote-strip fade-up">
+      <div class="quote-mark-big" style="color:var(--c4)">"</div>
+      <div class="quote-content">
+        <p>Гений — это один процент вдохновения и девяносто девять процентов труда. Вдохновение приходит к тем, кто уже находится в процессе работы.</p>
+        <div class="quote-attr">— идея, приписываемая Томасу Эдисону</div>
+      </div>
+    </div>
+
+    <div class="pills fade-up">
+      <span class="pill" style="color:var(--c4);border-color:rgba(255,122,80,0.22);background:rgba(255,122,80,0.07)">Квота идей</span>
+      <span class="pill" style="color:var(--c4);border-color:rgba(255,122,80,0.22);background:rgba(255,122,80,0.07)">Брейнрайтинг</span>
+      <span class="pill" style="color:var(--c4);border-color:rgba(255,122,80,0.22);background:rgba(255,122,80,0.07)">Без самоцензуры</span>
+      <span class="pill" style="color:var(--c4);border-color:rgba(255,122,80,0.22);background:rgba(255,122,80,0.07)">Труд как практика</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════
+     S5 · СВЯЗЫВАТЬ НЕСВЯЗУЕМОЕ
+═══════════════════════════════════════ -->
+<section class="strategy-section" id="s5">
+  <canvas class="section-canvas" id="canvas-s5"></canvas>
+  <div class="section-container">
+
+    <div class="section-header">
+      <div class="section-meta">
+        <div class="section-tag fade-up">
+          <span class="tag-num">СТРАТЕГИЯ 05 / 05</span>
+          <span class="tag-en" style="color:var(--c5);border-color:rgba(34,211,238,0.25);background:rgba(34,211,238,0.08)">Connecting the Unconnected</span>
+        </div>
+        <h2 class="section-title fade-up">Связывать<br>несвязуемое</h2>
+      </div>
+      <div class="section-big-num fade-up" style="color:var(--c5)">05</div>
+    </div>
+
+    <div class="lead-band fade-up" style="border-color:var(--c5)">
+      <p>Гении <strong>намеренно сводят вместе далёкие идеи,</strong> создавая «короткое замыкание» между несвязанными областями. Обычное мышление движется по проторённым дорожкам — гений прыгает через привычную границу.</p>
+    </div>
+
+    <div class="cards-row">
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(34,211,238,0.1);border-color:rgba(34,211,238,0.2)">🎯</div>
+          <div class="card-label">Метод</div>
+          <div class="card-title">Принудительная связь</div>
+          <div class="card-preview">Взять случайный объект и насильно связать его с проблемой — суть приёма force-fit.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Выберите случайное слово, картинку или предмет. Перечислите 5–10 его свойств и ассоциаций. Соедините каждое свойство со своей задачей и запишите все возникшие идеи, даже абсурдные.
+            <ul>
+              <li>Случайность ломает привычные шаблоны мышления</li>
+              <li>Абсурдные сочетания часто самые продуктивные</li>
+              <li>Да Винчи так связал круги на воде со звуком колокола → волновая природа звука</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(34,211,238,0.1);border-color:rgba(34,211,238,0.2)">🔗</div>
+          <div class="card-label">Синектика</div>
+          <div class="card-title">Метод Уильяма Гордона</div>
+          <div class="card-preview">«Делать знакомое странным и странное знакомым» — четыре типа аналогий.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Метод синектики целиком построен на связывании несвязуемого. Через аналогии участники отстраняются от привычного взгляда.
+            <ul>
+              <li>Прямая: как похожая задача решается в другой сфере?</li>
+              <li>Личная: представьте себя самим объектом</li>
+              <li>Символическая: выразите суть задачи образом или метафорой</li>
+              <li>Фантастическая: представьте идеальное волшебное решение</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(34,211,238,0.1);border-color:rgba(34,211,238,0.2)">🌿</div>
+          <div class="card-label">Источник</div>
+          <div class="card-title">Бионика — уроки природы</div>
+          <div class="card-preview">Клюв зимородка → нос поезда. Лист лотоса → самоочищающиеся покрытия. Летучие мыши → сонар.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Природа — богатый источник неожиданных связей с техническими и бытовыми задачами. Бионика — это направление связывания биологии и техники.
+            <ul>
+              <li>Клюв зимородка подсказал обтекаемый нос скоростного поезда Shinkansen</li>
+              <li>Структура листа лотоса вдохновила самоочищающиеся покрытия</li>
+              <li>Эхолокация летучих мышей легла в основу сонаров</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-up" onclick="toggleCard(this)">
+        <div class="card-head">
+          <div class="card-icon" style="background:rgba(34,211,238,0.1);border-color:rgba(34,211,238,0.2)">🏎</div>
+          <div class="card-label">Кейс</div>
+          <div class="card-title">Больница и пит-стоп</div>
+          <div class="card-preview">Врачи переняли у гоночных механиков чёткое распределение ролей и сократили время подготовки пациентов.</div>
+        </div>
+        <div class="card-expand-btn">Подробнее <span class="expand-arrow">↓</span></div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            Команда врачей искала способ ускорить обслуживание в больнице. Случайным стимулом стала автогоночная команда на пит-стопе. Связав «больницу» и «гонки», врачи переняли у механиков чёткое распределение ролей.
+            <ul>
+              <li>Перенос модели пит-стопа → заметное сокращение времени подготовки</li>
+              <li>Две абсолютно разные сферы — одна задача координации</li>
+              <li>Ответ лежал не внутри медицины, а снаружи</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="quote-strip fade-up">
+      <div class="quote-mark-big" style="color:var(--c5)">"</div>
+      <div class="quote-content">
+        <p>Новое рождается там, где встречаются две идеи, которым нечего было делать вместе. Эйнштейн связал пространство и время, массу и энергию, гравитацию и геометрию.</p>
+        <div class="quote-attr">— по мотивам Майкла Микалко</div>
+      </div>
+    </div>
+
+    <div class="pills fade-up">
+      <span class="pill" style="color:var(--c5);border-color:rgba(34,211,238,0.22);background:rgba(34,211,238,0.07)">Случайный стимул</span>
+      <span class="pill" style="color:var(--c5);border-color:rgba(34,211,238,0.22);background:rgba(34,211,238,0.07)">Метафора как мост</span>
+      <span class="pill" style="color:var(--c5);border-color:rgba(34,211,238,0.22);background:rgba(34,211,238,0.07)">Противоположности</span>
+      <span class="pill" style="color:var(--c5);border-color:rgba(34,211,238,0.22);background:rgba(34,211,238,0.07)">Аналогия из природы</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-title">Майкл Микалко · <em>Творческий мозг</em></div>
+      <div class="footer-sub">Пять из девяти стратегий мышления гениев</div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-link" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Наверх</div>
+      <div class="footer-link" onclick="scrollTo('s1')">01 · Знать, как видеть</div>
+      <div class="footer-link" onclick="scrollTo('s2')">02 · Делать мысль зримой</div>
+      <div class="footer-link" onclick="scrollTo('s3')">03 · Новые комбинации</div>
+      <div class="footer-link" onclick="scrollTo('s4')">04 · Производить</div>
+      <div class="footer-link" onclick="scrollTo('s5')">05 · Связывать несвязуемое</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════
+//  SCROLL → HEADER + NAV + PROGRESS
+// ═══════════════════════
+const header = document.getElementById('header');
+const progressBar = document.getElementById('progress');
+const sections = ['s1','s2','s3','s4','s5'];
+const navLinks = document.querySelectorAll('.nav-link');
+
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+navLinks.forEach(l => l.addEventListener('click', () => scrollTo(l.dataset.target)));
+
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  const total = document.body.scrollHeight - window.innerHeight;
+  progressBar.style.width = (st / total * 100) + '%';
+  header.classList.toggle('scrolled', st > 40);
+
+  // active nav
+  let active = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top <= 120) active = id;
+  });
+  navLinks.forEach(l => l.classList.toggle('active', l.dataset.target === active));
+}, { passive: true });
+
+// ═══════════════════════
+//  FADE-UP ON SCROLL
+// ═══════════════════════
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+      // also mark parent section
+      const sec = e.target.closest('.strategy-section');
+      if(sec) sec.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+// ═══════════════════════
+//  CARD EXPAND/COLLAPSE
+// ═══════════════════════
+function toggleCard(card) {
+  const wasOpen = card.classList.contains('open');
+  // close all siblings
+  card.closest('.cards-row').querySelectorAll('.card').forEach(c => c.classList.remove('open'));
+  if(!wasOpen) card.classList.add('open');
+}
+
+// ═══════════════════════
+//  CANVAS GEOMETRY
+// ═══════════════════════
+class Particle {
+  constructor(ctx, W, H, cfg) {
+    this.ctx = ctx; this.W = W; this.H = H; this.cfg = cfg;
+    this.reset(true);
+  }
+  reset(init) {
+    this.x = Math.random() * this.W;
+    this.y = init ? Math.random() * this.H : -80;
+    this.size = cfg_rand(this.cfg.minSize, this.cfg.maxSize);
+    this.vx = (Math.random() - 0.5) * this.cfg.speed * 0.5;
+    this.vy = this.cfg.speed * (0.3 + Math.random() * 0.7);
+    this.rot = Math.random() * Math.PI * 2;
+    this.rotV = (Math.random() - 0.5) * 0.006;
+    this.alpha = 0;
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy; this.rot += this.rotV;
+    this.alpha = Math.min(1, this.alpha + 0.015);
+    if(this.y > this.H + 80) this.reset(false);
+  }
+  draw() {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.globalAlpha = this.alpha * this.cfg.opacity;
+    ctx.strokeStyle = this.cfg.color;
+    ctx.lineWidth = 1.2;
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.rot);
+    const s = this.size;
+    switch(this.cfg.shape) {
+      case 'diamond':
+        ctx.beginPath(); ctx.moveTo(0,-s/2); ctx.lineTo(s/2,0); ctx.lineTo(0,s/2); ctx.lineTo(-s/2,0); ctx.closePath(); ctx.stroke(); break;
+      case 'triangle':
+        ctx.beginPath(); ctx.moveTo(0,-s/2); ctx.lineTo(s/2,s/2); ctx.lineTo(-s/2,s/2); ctx.closePath(); ctx.stroke(); break;
+      case 'hexagon':
+        ctx.beginPath();
+        for(let i=0;i<6;i++){const a=i*60*Math.PI/180; i?ctx.lineTo(Math.cos(a)*s/2,Math.sin(a)*s/2):ctx.moveTo(Math.cos(a)*s/2,Math.sin(a)*s/2);}
+        ctx.closePath(); ctx.stroke(); break;
+      case 'circle':
+        ctx.beginPath(); ctx.arc(0,0,s/2,0,Math.PI*2); ctx.stroke(); break;
+      case 'square':
+        ctx.strokeRect(-s/2,-s/2,s,s); break;
+      case 'cross':
+        ctx.beginPath(); ctx.moveTo(0,-s/2); ctx.lineTo(0,s/2); ctx.moveTo(-s/2,0); ctx.lineTo(s/2,0); ctx.stroke(); break;
+    }
+    ctx.restore();
+  }
+}
+
+function cfg_rand(a,b) { return a + Math.random() * (b - a); }
+
+const canvasDefs = [
+  { id:'canvas-hero', particles:[
+    {shape:'circle',color:'rgba(68,136,180,0.5)',minSize:30,maxSize:90,speed:0.18,opacity:0.6,n:8},
+    {shape:'diamond',color:'rgba(68,136,180,0.4)',minSize:20,maxSize:60,speed:0.12,opacity:0.5,n:5},
+  ]},
+  { id:'canvas-s1', particles:[
+    {shape:'diamond',color:'rgba(91,200,245,0.6)',minSize:24,maxSize:72,speed:0.14,opacity:0.6,n:6},
+    {shape:'circle', color:'rgba(91,200,245,0.4)',minSize:16,maxSize:50,speed:0.2, opacity:0.4,n:4},
+  ]},
+  { id:'canvas-s2', particles:[
+    {shape:'triangle',color:'rgba(208,143,240,0.6)',minSize:28,maxSize:80,speed:0.12,opacity:0.6,n:6},
+    {shape:'circle',  color:'rgba(208,143,240,0.4)',minSize:14,maxSize:40,speed:0.22,opacity:0.4,n:4},
+  ]},
+  { id:'canvas-s3', particles:[
+    {shape:'hexagon',color:'rgba(30,122,94,0.7)',minSize:30,maxSize:88,speed:0.11,opacity:0.7,n:7},
+    {shape:'cross',  color:'rgba(224,168,0,0.5)',minSize:16,maxSize:44,speed:0.18,opacity:0.5,n:4},
+  ]},
+  { id:'canvas-s4', particles:[
+    {shape:'square',   color:'rgba(255,122,80,0.6)',minSize:24,maxSize:70,speed:0.13,opacity:0.6,n:6},
+    {shape:'diamond',  color:'rgba(255,122,80,0.4)',minSize:14,maxSize:42,speed:0.2, opacity:0.4,n:4},
+  ]},
+  { id:'canvas-s5', particles:[
+    {shape:'circle', color:'rgba(34,211,238,0.5)',minSize:22,maxSize:68,speed:0.16,opacity:0.6,n:6},
+    {shape:'triangle',color:'rgba(34,211,238,0.4)',minSize:18,maxSize:54,speed:0.1, opacity:0.4,n:5},
+  ]},
+];
+
+canvasDefs.forEach(def => {
+  const canvas = document.getElementById(def.id);
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width  = canvas.offsetWidth  || canvas.parentElement.offsetWidth;
+    canvas.height = canvas.offsetHeight || canvas.parentElement.offsetHeight || 600;
+    particles = [];
+    def.particles.forEach(cfg => {
+      for(let i=0;i<cfg.n;i++) particles.push(new Particle(ctx, canvas.width, canvas.height, cfg));
+    });
+  }
+
+  resize();
+  new ResizeObserver(resize).observe(canvas.parentElement);
+
+  (function frame() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => { p.W=canvas.width; p.H=canvas.height; p.update(); p.draw(); });
+    requestAnimationFrame(frame);
+  })();
+});
+
+// initial fade-up for hero (no scroll needed)
+document.querySelectorAll('#hero .fade-up').forEach((el,i) => {
+  setTimeout(() => el.classList.add('visible'), 100 + i * 120);
+});
+</script>
+</body>
+</html>
